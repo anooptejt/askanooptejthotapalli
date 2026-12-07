@@ -7,7 +7,10 @@ import { profile } from "@/lib/profile"
 import { careerGuides } from "@/content/career"
 import { libraryGuides } from "@/content/library"
 import { interviewGuides } from "@/content/interview"
-import { articlesFor } from "@/lib/medium-articles"
+import { articlesFor, findArticle } from "@/lib/medium-articles"
+import { basePath } from "@/lib/site"
+
+const featuredArticle = findArticle("library", "working-from-home-but-am-i-really-present")
 
 const careerCount = careerGuides.length + articlesFor("career").length + 1 // The resume article has its own page.
 const libraryCount = libraryGuides.length + articlesFor("library").length
@@ -88,6 +91,18 @@ export default function HomePage() {
           </Button>
         </aside>
       </section>
+
+      {featuredArticle && <section className="mx-auto max-w-5xl px-4 pb-12" aria-labelledby="featured-article">
+        <Link href={`/library/${featuredArticle.slug}`} className="grid overflow-hidden rounded-3xl bg-card ring-1 ring-foreground/10 transition hover:bg-accent md:grid-cols-2">
+          {featuredArticle.hero && <Image src={`${basePath}${featuredArticle.hero}`} alt={featuredArticle.heroAlt ?? ""} width={featuredArticle.heroWidth} height={featuredArticle.heroHeight} className="h-auto w-full self-center" />}
+          <div className="p-6 sm:p-8">
+            <p className="text-xs uppercase tracking-[0.16em] text-muted-foreground">Featured · {featuredArticle.topic}</p>
+            <h2 id="featured-article" className="mt-3 font-serif text-3xl tracking-tight text-balance">{featuredArticle.title}</h2>
+            <p className="mt-4 leading-7 text-muted-foreground">Two working parents, two school-going children, and a personal commitment that made me question how much room we were leaving for life.</p>
+            <p className="mt-5 text-sm underline underline-offset-4">Read the article →</p>
+          </div>
+        </Link>
+      </section>}
 
       <section className="mx-auto grid max-w-5xl gap-4 px-4 pb-8 sm:grid-cols-2" aria-labelledby="current-guides">
         <div className="sm:col-span-2">

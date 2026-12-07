@@ -28,3 +28,23 @@ for (const page of pages) {
   }
 }
 console.log(`Verified ${pages.length} HTML pages and ${checked} local link/asset references under ${base}/.`)
+
+// The original Library essay must be discoverable, complete, and not misattributed to Medium.
+const essaySlug = "working-from-home-but-am-i-really-present"
+const essayPath = `${base}/library/${essaySlug}/`
+const essay = await readFile(join(root, "library", essaySlug, "index.html"), "utf8")
+const home = await readFile(join(root, "index.html"), "utf8")
+const library = await readFile(join(root, "library/index.html"), "utf8")
+assert(home.includes(`href="${essayPath}"`), "Homepage feature is missing")
+assert(library.includes(`href="${essayPath}"`), "Library listing is missing")
+assert(essay.includes("Our son is eleven, and our daughter is eight."), "Family context is missing")
+assert(essay.includes("panic attacks"), "Approved personal account is missing")
+assert(!essay.includes("Originally published on"), "Original essay must not claim Medium publication")
+assert(essay.includes('name="twitter:card" content="summary_large_image"'), "Sharing metadata is missing")
+assert(essay.includes("AI-generated illustration."), "Hero disclosure is missing")
+for (const slug of ["what-did-the-screen-replace", "the-phone-is-not-just-taking-our-time-it-is-taking-our-presence"]) {
+  assert(essay.includes(`href="${base}/library/${slug}/"`), `Missing related article: ${slug}`)
+}
+const imported = await readFile(join(root, "library/what-did-the-screen-replace/index.html"), "utf8")
+assert(imported.includes("Originally published on"), "Existing Medium attribution must be preserved")
+console.log("Verified original essay, homepage feature, Library listing, hero disclosure, sharing metadata, and related reading.")

@@ -8,7 +8,10 @@ export type MediumArticle = {
   title: string
   dek: string
   date: string
-  source: string
+  source: string | null
+  topic?: string
+  heroAlt?: string
+  relatedSlugs?: string[]
   hero: string | null
   heroWidth: number
   heroHeight: number
